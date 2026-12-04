@@ -20,7 +20,7 @@ const socials: [string, string][] = [
   ['github', 'https://github.com/Sushitrashhhh'],
   ['leetcode', 'https://leetcode.com/u/priyankar_majumdar'],
   ['resume', RESUME_URL],
-  ['mail', 'mailto:priynkar.majumdar1206@gmail.com'],
+  ['mail', 'mailto:priyankar.majumdar1206@gmail.com'],
 ];
 
 export function Nav() {

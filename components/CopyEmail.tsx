@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Roll } from './Roll';
 
-const EMAIL = 'priynkar.majumdar1206@gmail.com';
+const EMAIL = 'priyankar.majumdar1206@gmail.com';
 
 export function CopyEmail() {
   const [copied, setCopied] = useState(false);

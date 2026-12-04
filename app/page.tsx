@@ -8,7 +8,7 @@ import { PortraitTile } from '@/components/PortraitTile';
 
 const RESUME_URL = 'https://drive.google.com/file/d/1K0F3kKYIcjdr901Ekwt9rZx11q8k2cbO/view';
 const LEETCODE_URL = 'https://leetcode.com/u/priyankar_majumdar';
-const EMAIL = 'priynkar.majumdar1206@gmail.com';
+const EMAIL = 'priyankar.majumdar1206@gmail.com';
 
 type Cover = { image: string; fit?: 'cover' | 'contain' } | { tone: 'ink' | 'cobalt' | 'accent' | 'cherub' };
 
@@ -121,27 +121,27 @@ const disciplines = [
 const faqs: { q: string[]; a: string }[] = [
   {
     q: ['what do you', 'actually build?'],
-    a: 'ml systems end to end: agents, rag pipelines and inference apis, plus the web apps around them.',
+    a: 'ML systems end to end: agents, RAG pipelines and inference APIs, plus the web apps around them.',
   },
   {
     q: ['where are you', 'right now?'],
-    a: 'final year of a b.tech in cse at maharshi dayanand university (2023 to 2027), based in delhi-ncr.',
+    a: 'Final year of a B.Tech in CSE at Maharshi Dayanand University (2023 to 2027), based in Delhi-NCR.',
   },
   {
     q: ['where have', 'you worked?'],
-    a: 'ml intern at sentix security, nov 2025 to may 2026: a pinecone/milvus pipeline that cut threat-detection retrieval latency 30%+, prompt-cached llm inference on async fastapi, and gcp ci/cd with retraining triggers. before that, technical executive at internware, iitm janakpuri.',
+    a: 'ML Intern at Sentix Security, Nov 2025 to May 2026: a Pinecone/Milvus pipeline that cut threat-detection retrieval latency 30%+, prompt-cached LLM inference on async FastAPI, and GCP CI/CD with retraining triggers. Before that, Technical Executive at Internware, IITM Janakpuri.',
   },
   {
     q: ['can you', 'prove it?'],
-    a: '#51 of 4,894 teams at the amd developer hackathon. 7th of 50 at the smart india hackathon north india regional, then nationals. hundreds of leetcode problems solved.',
+    a: '#51 of 4,894 teams at the AMD Developer Hackathon. 7th of 50 at the Smart India Hackathon North India regional, then nationals. Hundreds of LeetCode problems solved.',
   },
   {
     q: ['what is your', 'stack?'],
-    a: 'python, pytorch and fastapi for the models; next.js and typescript for the interface; rust when it has to be one binary; docker and e2b when it has to be isolated.',
+    a: 'Python, PyTorch and FastAPI for the models; Next.js and TypeScript for the interface; Rust when it has to be one binary; Docker and E2B when it has to be isolated.',
   },
   {
     q: ['how do you', 'like to work?'],
-    a: 'production-grade inference, minimal latency, clean system design.',
+    a: 'Production-grade inference, minimal latency, clean system design.',
   },
 ];
 
@@ -219,7 +219,7 @@ export default function Home() {
               </h2>
               <p className="display proof-line proof-of">of 4,894 teams. top 1%.</p>
               <p className="proof-line proof-note">
-                a token-efficient llm routing agent, built with my team: 89.5% accuracy inside a strict 5,333-token cap.
+                A token-efficient LLM routing agent, built with my team: 89.5% accuracy inside a strict 5,333-token cap.
               </p>
             </section>
 
@@ -369,7 +369,7 @@ export default function Home() {
             <div className="f-grid">
               <div className="f-id">
                 <p className="f-logo">priyankar</p>
-                <p className="f-convo">open to ml engineering and full-stack roles. say hello.</p>
+                <p className="f-convo">Open to ML engineering and full-stack roles. Say hello.</p>
               </div>
               <ul className="f-social">
                 {socials.map(([label, href]) => (
