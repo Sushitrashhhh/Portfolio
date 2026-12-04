@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Inter, Space_Grotesk } from 'next/font/google';
+import { Anton, Courier_Prime, Hanken_Grotesk } from 'next/font/google';
 import './globals.css';
 
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500'] });
-const body = Inter({ subsets: ['latin'], variable: '--font-body' });
+const display = Anton({ subsets: ['latin'], weight: '400', variable: '--nf-display', display: 'swap' });
+const mono = Courier_Prime({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  variable: '--nf-mono',
+  display: 'swap',
+});
+const body = Hanken_Grotesk({ subsets: ['latin'], variable: '--nf-body', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Priyankar Majumdar — AI/ML Engineer',
@@ -12,5 +18,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${display.variable} ${mono.variable} ${body.variable}`}>{children}</body></html>;
+  return (
+    <html lang="en" className={`${display.variable} ${mono.variable} ${body.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
 }

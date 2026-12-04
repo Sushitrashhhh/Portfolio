@@ -1,42 +1,115 @@
 'use client';
 
-import { useState } from 'react';
+import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Portrait } from './PortraitTile';
+import { Roll } from './Roll';
 
-const links = [
-  ['01', 'About', '#about'],
-  ['02', 'Work', '#work'],
-  ['03', 'Cases', '#cases'],
-  ['04', 'Record', '#record'],
-  ['05', 'Toolkit', '#toolkit'],
-  ['06', 'Contact', '#contact'],
+const RESUME_URL = 'https://drive.google.com/file/d/1K0F3kKYIcjdr901Ekwt9rZx11q8k2cbO/view';
+
+const links: [string, string][] = [
+  ['home', '#top'],
+  ['work', '#work'],
+  ['about', '#about'],
+  ['faq', '#faqs'],
+  ['contact', '#hire'],
+];
+
+const socials: [string, string][] = [
+  ['linkedin', 'https://linkedin.com/in/priyankar-majumdar'],
+  ['github', 'https://github.com/Sushitrashhhh'],
+  ['leetcode', 'https://leetcode.com/u/priyankar_majumdar'],
+  ['resume', RESUME_URL],
+  ['mail', 'mailto:priynkar.majumdar1206@gmail.com'],
 ];
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const burger = useRef<HTMLButtonElement>(null);
+  const firstLink = useRef<HTMLAnchorElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    panel.current?.toggleAttribute('inert', !open);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    firstLink.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        burger.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('menu-open');
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('menu-open');
+    };
+  }, [open]);
+
   return (
-    <nav className="nav" aria-label="Main navigation">
-      <a className="nav-mark" href="#top" aria-label="Back to top">
-        PM<span>–001</span>
-        <span className="text-[9px] text-muted font-mono tracking-widest hidden sm:inline ml-2 opacity-60">
-          [ プリヤンカル ]
-        </span>
-      </a>
-      <button
-        className="menu-button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-label="Toggle navigation"
-      >
-        <span>INDEX</span> {open ? '×' : '↘'}
-      </button>
-      <div className={`nav-links ${open ? 'is-open' : ''}`}>
-        {links.map(([number, label, href]) => (
-          <a href={href} key={label} onClick={() => setOpen(false)}>
-            <span>{number}</span>
-            {label}
-          </a>
-        ))}
+    <header id="site-nav" className={open ? 'is-open' : ''}>
+      <nav className="nav-inner" aria-label="Main">
+        <a className="nav-logo" href="#top" aria-label="Priyankar Majumdar, back to top" onClick={() => setOpen(false)}>
+          priyankar
+        </a>
+        <button
+          ref={burger}
+          type="button"
+          className="nav-burger"
+          aria-expanded={open}
+          aria-controls="nav-takeover"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+        </button>
+      </nav>
+
+      <div id="nav-takeover" ref={panel} className="nav-takeover" aria-hidden={!open}>
+        <nav className="takeover-links" aria-label="Menu">
+          {links.map(([label, href], li) => (
+            <a
+              key={label}
+              ref={li === 0 ? firstLink : undefined}
+              className="takeover-link"
+              href={href}
+              onClick={() => setOpen(false)}
+              style={{ '--li': li } as CSSProperties}
+            >
+              <span className="sr-only">{label}</span>
+              <span aria-hidden="true" className="takeover-chars">
+                {Array.from(label).map((c, i) => (
+                  <span className="ch" key={i} style={{ '--ci': i } as CSSProperties}>
+                    {c}
+                  </span>
+                ))}
+              </span>
+            </a>
+          ))}
+        </nav>
+        <div className="takeover-photo" aria-hidden="true">
+          <Portrait still />
+        </div>
+        <ul className="takeover-social">
+          {socials.map(([label, href]) => (
+            <li key={label}>
+              <a
+                className="label"
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noreferrer' : undefined}
+              >
+                <Roll text={label} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </nav>
+    </header>
   );
 }

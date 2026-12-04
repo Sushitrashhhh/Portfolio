@@ -1,514 +1,399 @@
-import { ActiveSectionTracker } from '@/components/ActiveSectionTracker';
-import { Barcode } from '@/components/Barcode';
-import { CaseFile } from '@/components/CaseFile';
+import type { CSSProperties } from 'react';
 import { CopyEmail } from '@/components/CopyEmail';
-import { MangaGifExhibit } from '@/components/MangaGifExhibit';
-import { Marquee } from '@/components/Marquee';
-import { MorphName } from '@/components/MorphName';
+import { Motion } from '@/components/Motion';
+import { NameSlot } from '@/components/NameSlot';
 import { Nav } from '@/components/Nav';
-import { Reveal } from '@/components/Reveal';
-import { SectionHeader } from '@/components/SectionHeader';
+import { Roll } from '@/components/Roll';
+import { PortraitTile } from '@/components/PortraitTile';
 
-const cases = [
+const RESUME_URL = 'https://drive.google.com/file/d/1K0F3kKYIcjdr901Ekwt9rZx11q8k2cbO/view';
+const LEETCODE_URL = 'https://leetcode.com/u/priyankar_majumdar';
+const EMAIL = 'priynkar.majumdar1206@gmail.com';
+
+type Cover = { image: string; fit?: 'cover' | 'contain' } | { tone: 'ink' | 'cobalt' | 'accent' | 'cherub' };
+
+const cases: {
+  number: string;
+  title: string;
+  kind: string;
+  outcome: string;
+  stack: string[];
+  github: string;
+  live?: string;
+  liveLabel?: string;
+  jpTag: string;
+  cover: Cover;
+  tilt: number;
+  drop: number;
+}[] = [
   {
     number: '01',
+    title: 'Agent Harness',
+    kind: 'parallel coding agents, dec 2026',
+    outcome:
+      'Runs many autonomous coding agents at once, each in its own Docker or E2B sandbox; a patch ships only after the harness re-runs the tests itself. A warm pool hands out a sandbox in 2.1 s (p50) at 100 agents, against a 20.8 s cold boot.',
+    stack: ['Python', 'FastAPI', 'asyncio', 'React', 'Docker', 'E2B', 'Gemini'],
+    github: 'https://github.com/Sushitrashhhh/ai-coding-harness',
+    jpTag: '並列エージェント // HARNESS',
+    cover: { image: '/work/agent-harness.jpg' },
+    tilt: -3,
+    drop: 0,
+  },
+  {
+    number: '02',
+    title: 'mi',
+    kind: 'desktop assistant in rust, nov 2026',
+    outcome:
+      'A system-level assistant that ships as one binary: push-to-talk voice with local whisper.cpp, screen understanding, a 21-tool agent loop that asks before anything risky, and persistent memory. 69 tests passing.',
+    stack: ['Rust', 'egui', 'whisper.cpp', 'Kokoro TTS', 'Gemini'],
+    github: 'https://github.com/Sushitrashhhh/mi',
+    jpTag: '常駐アシスタント // RUST',
+    cover: { image: '/work/mi-terminal.jpg' },
+    tilt: 4,
+    drop: 9,
+  },
+  {
+    number: '03',
+    title: 'IP-SAKTI Sahayak',
+    kind: 'grounded legal rag, sep 2026',
+    outcome:
+      'A chat assistant for Indian IP and AYUSH regulation that cites the provision behind every answer and abstains when its corpus has no authority; a deterministic rule engine, not the model, decides every legal outcome.',
+    stack: ['Python', 'FastAPI', 'PyMuPDF', 'rapidfuzz', 'RAG'],
+    github: 'https://github.com/Sushitrashhhh/IP-SAKTI-Sahayak',
+    jpTag: '根拠検索 // RAG',
+    cover: { image: '/work/ip-sakti-compile.jpg' },
+    tilt: -2,
+    drop: 3,
+  },
+  {
+    number: '04',
+    title: 'Token-Efficient Agent',
+    kind: 'team project, amd developer hackathon, jul 2026',
+    outcome:
+      'A routing agent that classifies each task locally at zero token cost, then answers in a single Fireworks AI call: 89.5% accuracy inside a strict 5,333-token cap, ranked #51 of 4,894 teams.',
+    stack: ['Python', 'Fireworks AI', 'Docker'],
+    github: 'https://github.com/Sushitrashhhh/amd-hackathon',
+    jpTag: 'トークン効率 // AMD',
+    cover: { image: '/work/amd-token-caps.jpg' },
+    tilt: 5,
+    drop: 12,
+  },
+  {
+    number: '05',
     title: 'CompactPy',
+    kind: 'context compression library, jun 2026',
     outcome:
       'Multi-evolutionary memory-compression framework killing RAG token bloat; custom lifecycle scoring (0.4I+0.3U+0.2R+0.1F) runs promotion and eviction at sub-50ms.',
     stack: ['Python', 'tiktoken', 'NetworkX', 'SentenceTransformers'],
     github: 'https://github.com/Sushitrashhhh/CompactPy',
     live: 'https://pypi.org/project/compactpy',
+    liveLabel: 'pypi',
     jpTag: '圧縮アルゴリズム // RAG',
+    cover: { image: '/work/compactpy-curve.png', fit: 'contain' },
+    tilt: -4,
+    drop: 5,
   },
   {
-    number: '02',
-    title: 'Figma Clone',
+    number: '06',
+    title: 'ZOD',
+    kind: 'security research in c, may 2026',
     outcome:
-      'Real-time collaborative design canvas with live cursor presence, instant sync, auth, layers, and undo/redo.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Liveblocks', 'PostgreSQL', 'Prisma'],
-    github: 'https://github.com/Sushitrashhhh/Figma-Clone',
-    live: 'https://figma-clone-canvas.vercel.app',
-    jpTag: 'リアルタイム設計 // CANVAS',
-  },
-  {
-    number: '03',
-    title: 'AudioCNN',
-    outcome:
-      'CNN trained on ESC-50 for real-time environmental sound classification, backed by a serverless Modal + FastAPI inference layer.',
-    stack: ['Python', 'PyTorch', 'FastAPI', 'Modal', 'Next.js'],
-    github: 'https://github.com/Sushitrashhhh/AudioCNN',
-    live: 'https://audio-cnn-7a7b.vercel.app',
-    jpTag: '音響ニューラル // MODAL',
-  },
-  {
-    number: '04',
-    title: 'LUNG-AI',
-    outcome:
-      'Transfer-learning model for lung cancer detection from CT scans with 83.7% test accuracy, a Gradio demo, and ONNX export.',
-    stack: ['Python', 'PyTorch', 'ResNet50', 'Gradio', 'ONNX'],
-    github: 'https://github.com/Sushitrashhhh/LUNG-AI',
-    live: 'https://abcdefghipri-lung-ai.hf.space',
-    jpTag: '画像診断AI // ONNX',
+      'A from-scratch study of the ZIP format: packed header structs, a hand-written CRC32 and deliberately extreme archive metadata, examined only inside an isolated, air-gapped VM.',
+    stack: ['C', 'Make', 'ZIP specification'],
+    github: 'https://github.com/Sushitrashhhh/ZOD',
+    jpTag: '形式解析 // SECURITY',
+    cover: { image: '/work/zod-header.jpg' },
+    tilt: 2,
+    drop: 10,
   },
 ];
 
-type ToolCategory = {
-  label: string;
-  code: string;
-  jp: string;
-  tags: { name: string; featured?: boolean }[];
-};
+const disciplines = [
+  ['ai', 'agents'],
+  ['rag', 'pipelines'],
+  ['llm', 'inference'],
+  ['computer', 'vision'],
+  ['full-stack'],
+  ['rust', 'systems'],
+  ['mlops'],
+];
 
-const toolGroups: ToolCategory[] = [
+const faqs: { q: string[]; a: string }[] = [
   {
-    label: 'AI / ML & Deep Learning',
-    code: 'ML-01',
-    jp: '機械学習 · 深層学習',
-    tags: [
-      { name: 'PyTorch', featured: true },
-      { name: 'Computer Vision & CNNs', featured: true },
-      { name: 'Transfer Learning' },
-      { name: 'ResNet50' },
-      { name: 'ONNX Runtime', featured: true },
-      { name: 'Audio Classification (ESC-50)' },
-      { name: 'Scikit-Learn' },
-      { name: 'NumPy' },
-      { name: 'Pandas' },
-    ],
+    q: ['what do you', 'actually build?'],
+    a: 'ml systems end to end: agents, rag pipelines and inference apis, plus the web apps around them.',
   },
   {
-    label: 'LLMs, RAG & Vector Search',
-    code: 'RAG-02',
-    jp: '大規模言語モデル · 検索拡張生成',
-    tags: [
-      { name: 'RAG Architecture', featured: true },
-      { name: 'Pinecone & Milvus (Vector Search)', featured: true },
-      { name: 'SentenceTransformers', featured: true },
-      { name: 'tiktoken (Token Compression)', featured: true },
-      { name: 'Prompt-Caching & Prompt Engineering' },
-      { name: 'Multi-Agent LLM Routing (AMD Hackathon)' },
-      { name: 'Hugging Face Transformers' },
-      { name: 'Context Window Optimization' },
-    ],
+    q: ['where are you', 'right now?'],
+    a: 'final year of a b.tech in cse at maharshi dayanand university (2023 to 2027), based in delhi-ncr.',
   },
   {
-    label: 'MLOps, Cloud & Low-Latency Serving',
-    code: 'OPS-03',
-    jp: '機械学習基盤 · クラウド',
-    tags: [
-      { name: 'Modal (Serverless GPU)', featured: true },
-      { name: 'Async FastAPI (<50ms Serving)', featured: true },
-      { name: 'GCP CI/CD Pipelines' },
-      { name: 'Gradio Demos' },
-      { name: 'Docker & Containerization' },
-      { name: 'Retraining Triggers & Drift Monitoring' },
-      { name: 'Linux System Ops' },
-    ],
+    q: ['where have', 'you worked?'],
+    a: 'ml intern at sentix security, nov 2025 to may 2026: a pinecone/milvus pipeline that cut threat-detection retrieval latency 30%+, prompt-cached llm inference on async fastapi, and gcp ci/cd with retraining triggers. before that, technical executive at internware, iitm janakpuri.',
   },
   {
-    label: 'Full-Stack & Systems',
-    code: 'SYS-04',
-    jp: 'フルスタック · システム開発',
-    tags: [
-      { name: 'Next.js 14 / React', featured: true },
-      { name: 'TypeScript & JavaScript', featured: true },
-      { name: 'Node.js' },
-      { name: 'PostgreSQL' },
-      { name: 'Prisma ORM' },
-      { name: 'Tailwind CSS' },
-      { name: 'Liveblocks (Real-Time Canvas)' },
-      { name: 'REST & Async Webhooks' },
-    ],
+    q: ['can you', 'prove it?'],
+    a: '#51 of 4,894 teams at the amd developer hackathon. 7th of 50 at the smart india hackathon north india regional, then nationals. hundreds of leetcode problems solved.',
   },
   {
-    label: 'Languages & Problem Solving',
-    code: 'DSA-05',
-    jp: '競技プログラミング · 言語',
-    tags: [
-      { name: 'Python', featured: true },
-      { name: 'C / C++' },
-      { name: 'Java' },
-      { name: 'SQL' },
-      { name: 'LeetCode (u/priyankar_majumdar)', featured: true },
-      { name: 'Data Structures & Algorithms' },
-      { name: 'Dynamic Programming & Graph Theory' },
-      { name: 'NetworkX Graph Algorithms' },
-    ],
+    q: ['what is your', 'stack?'],
+    a: 'python, pytorch and fastapi for the models; next.js and typescript for the interface; rust when it has to be one binary; docker and e2b when it has to be isolated.',
+  },
+  {
+    q: ['how do you', 'like to work?'],
+    a: 'production-grade inference, minimal latency, clean system design.',
   },
 ];
+
+const socials: [string, string][] = [
+  ['linkedin', 'https://linkedin.com/in/priyankar-majumdar'],
+  ['github', 'https://github.com/Sushitrashhhh'],
+  ['leetcode', LEETCODE_URL],
+  ['resume', RESUME_URL],
+  ['mail', `mailto:${EMAIL}`],
+];
+
+const BYLINE = 'an ai/ml engineer who ships agents, rag and rust.';
+
+function Cover({ cover, title }: { cover: Cover; title: string }) {
+  if ('image' in cover) {
+    return (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={cover.image} alt="" className={cover.fit === 'contain' ? 'is-contain' : ''} loading="lazy" />
+        <span className="wtile-tag micro">{title}</span>
+      </>
+    );
+  }
+  return <span className="wtile-title">{title}</span>;
+}
 
 export default function Home() {
   return (
-    <main id="top">
+    <>
       <Nav />
-      <ActiveSectionTracker />
-
-      {/* 1. HERO */}
-      <section className="hero container" id="hero-sec" aria-labelledby="hero-title">
-        <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <p className="eyebrow mb-0">PM–001 · CS ENGINEER · DELHI-NCR, IN</p>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[9px] text-amber/80 border border-white/10 px-2 py-0.5">
-                第00巻 · 始動
-              </span>
-              <Barcode value="PM-001-2026-HERO" height={28} showText={false} className="hidden sm:inline-flex opacity-70" />
-            </div>
-          </div>
-
-          <MorphName />
-
-          <p className="subhead mt-4">
-            AI/ML Engineer &amp; Full-Stack Builder — pre-final year CS @ Maharshi Dayanand University.
-          </p>
-        </Reveal>
-
-        <div className="hero-bottom">
-          <div className="cta-row">
-            <a className="cta" href="#cases">
-              View Work <span>↘</span>
-            </a>
-            <a
-              className="cta"
-              href="https://drive.google.com/file/d/1K0F3kKYIcjdr901Ekwt9rZx11q8k2cbO/view"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Resume <span>↗</span>
-            </a>
-            <a
-              className="cta"
-              href="https://leetcode.com/u/priyankar_majumdar"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LeetCode <span>↗</span>
-            </a>
-          </div>
-          <p className="current">Currently: ML Engineering @ Sentix Security</p>
-        </div>
-        <Marquee />
-      </section>
-
-      {/* 2. VOL. 01 — WHAT / I BUILD */}
-      <section className="section container" id="about">
-        <Reveal>
-          <SectionHeader
-            number="01"
-            title={<>What <i>/</i> I Build</>}
-            japaneseLabel="第01章 · 領域 [WHAT I BUILD]"
-            barcodeCode="VOL-01-BUILD-99"
-          />
-          <div className="intro-grid">
-            {/* Left Column: Dossier Specification Card */}
-            <div className="intro-spec-card flex flex-col justify-between gap-5">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="inline-block w-1.5 h-1.5 bg-amber rounded-full animate-ping" />
-                  <span className="font-mono text-[10px] text-ink font-bold tracking-widest uppercase">
-                    ARCHIVE // DOSSIER METRICS
-                  </span>
-                </div>
-                <span className="font-mono text-[9px] text-amber border border-amber/30 px-1.5 py-0.5 bg-amber/5">
-                  PM–SPEC–001
-                </span>
-              </div>
-
-              <div className="space-y-3 font-mono text-xs">
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 border-b border-white/5 pb-2.5">
-                  <span className="text-muted text-[11px]">// 01. CORE DOMAIN</span>
-                  <span className="text-ink font-medium">Applied ML · RAG Pipelines</span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 border-b border-white/5 pb-2.5">
-                  <span className="text-muted text-[11px]">// 02. INFERENCE BENCHMARK</span>
-                  <span className="text-amber font-medium">Sub-50ms · Token Optimization</span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 border-b border-white/5 pb-2.5">
-                  <span className="text-muted text-[11px]">// 03. GLOBAL ACCOLADE</span>
-                  <span className="text-ink font-medium">Top 1% AMD Hackathon (#51/4,894)</span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 border-b border-white/5 pb-2.5">
-                  <span className="text-muted text-[11px]">// 04. CURRENT POST</span>
-                  <span className="text-ink font-medium">ML Intern @ Sentix Security</span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 pb-1">
-                  <span className="text-muted text-[11px]">// 05. PROBLEM SOLVING</span>
-                  <span className="text-amber font-medium">LeetCode (priyankar_majumdar)</span>
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          <main id="top">
+            {/* HERO */}
+            <section className="hero" aria-label="hello, meet priyankar">
+              <div className="hero-row">
+                <p className="display hero-word hero-word--hello" style={{ '--i': 0 } as CSSProperties}>
+                  <span className="hero-word__txt">hello</span>
+                </p>
+                <div className="hero-word--stranger">
+                  <NameSlot />
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-white/10">
-                <span className="font-mono text-[9px] text-muted tracking-widest">
-                  [ 限界突破 · DOMAIN MATRIX ]
-                </span>
-                <Barcode value="PM-SPEC-METRICS-01" height={22} showText={false} className="opacity-70" />
-              </div>
-            </div>
+              <PortraitTile />
 
-            {/* Right Column: Editorial Copy */}
-            <div className="flex flex-col justify-between gap-6">
-              <p className="intro-copy">
-                Builds at the intersection of applied ML and full-stack engineering — RAG pipelines, computer-vision diagnostics, and real-time collaborative web apps. Currently a <strong>Machine Learning Engineer Intern at Sentix Security</strong>, shipping vector-search infrastructure and LLM inference systems for threat detection. Ranked top 1% globally at the AMD Developer Hackathon and top 7 nationally at Smart India Hackathon.
-              </p>
-              <div className="flex items-center gap-3 text-muted font-mono text-[11px] tracking-wide pt-2 border-t border-white/5">
-                <span className="text-amber">↳ CORE METHODOLOGY:</span>
-                <span>Production-grade inference · Minimal latency · Clean system design</span>
-              </div>
-            </div>
-
-            <div className="fact-strip">
-              <div className="fact">
-                <span className="fact-label">Based</span>
-                <span className="fact-value">Delhi-NCR, India</span>
-              </div>
-              <div className="fact">
-                <span className="fact-label">Studying</span>
-                <span className="fact-value">B.Tech CSE, MDU (2023–2027)</span>
-              </div>
-              <div className="fact">
-                <span className="fact-label">Focus</span>
-                <span className="fact-value">ML systems, RAG, full-stack</span>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 3. VOL. 02 — WHERE / I'VE WORKED */}
-      <section className="section container" id="work">
-        <Reveal>
-          <SectionHeader
-            number="02"
-            title={<>Where <i>/</i> I&apos;ve Worked</>}
-            japaneseLabel="第02章 · 経歴 [EXPERIENCE]"
-            barcodeCode="VOL-02-EXP-088"
-          />
-          <div className="timeline">
-            <div className="timeline-entry">
-              <div className="record-meta">
-                <b>Nov 2025–May 2026</b>
-                <span>New Delhi, IN</span>
-                <div className="mt-2 text-[9px] text-amber/70 font-mono">
-                  [STATUS: CURRENT]
-                </div>
-              </div>
-              <div>
-                <div className="company">SENTIX SECURITY PVT. LTD.</div>
-                <div className="role">Machine Learning Intern</div>
-                <ul className="bullets">
-                  <li>Built a Pinecone/Milvus ingestion pipeline cutting threat-detection retrieval latency 30%+.</li>
-                  <li>Optimized LLM inference with custom prompt-caching + async FastAPI, sub-second response under peak load.</li>
-                  <li>Automated the ML deploy lifecycle with GCP CI/CD, monitoring, and retraining triggers.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="timeline-entry">
-              <div className="record-meta">
-                <b>Sep–Dec 2024</b>
-                <span>New Delhi, IN</span>
-                <div className="mt-2 text-[9px] text-muted font-mono">
-                  [COMPLETED]
-                </div>
-              </div>
-              <div>
-                <div className="company">INTERNWARE, IITM JANAKPURI</div>
-                <div className="role">Technical Executive</div>
-                <ul className="bullets">
-                  <li>Built responsive MERN landing pages, cutting dev time from 1 week to 3 days via reusable components.</li>
-                  <li>Streamlined frontend/backend coordination, halving task completion time.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 4. VOL. 03 — SELECTED / CASE FILES */}
-      <section className="section container" id="cases">
-        <Reveal>
-          <SectionHeader
-            number="03"
-            title={<>Selected <i>/</i> Case Files</>}
-            japaneseLabel="第03章 · 実績 [PROJECT EXHIBITS]"
-            barcodeCode="VOL-03-CASES-55"
-          />
-          <div className="cases">
-            {cases.map((item) => (
-              <CaseFile key={item.number} {...item} />
-            ))}
-          </div>
-
-          {/* Manga Exhibit Feature — LR INT Super Saiyan Goku Strike of Full Anger */}
-          <div className="mt-8">
-            <MangaGifExhibit />
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 5. VOL. 04 — ON / THE RECORD */}
-      <section className="section container" id="record">
-        <Reveal>
-          <SectionHeader
-            number="04"
-            title={<>On <i>/</i> The Record</>}
-            japaneseLabel="第04章 · 栄誉 [ACCOLADES & ARCHIVE]"
-            barcodeCode="VOL-04-AWARDS-12"
-          />
-          <div className="records">
-            <div className="record">
-              <div className="record-meta flex items-center justify-between">
-                <span>AMD DEVELOPER HACKATHON · ACT II</span>
-                <span className="text-[9px] text-amber border border-amber/30 px-1">GLOBAL TOP 1%</span>
-              </div>
-              <p>
-                #51 of 4,894 teams worldwide (top 1%) — co-built a token-efficient LLM routing agent, 89.5% accuracy inside a strict 5,333-token cap (2026).
-              </p>
-            </div>
-
-            <div className="record">
-              <div className="record-meta flex items-center justify-between">
-                <span>SMART INDIA HACKATHON · SIH</span>
-                <span className="text-[9px] text-amber border border-amber/30 px-1">NATIONALS</span>
-              </div>
-              <p>
-                7th of 50 teams, North India regional — advanced to nationals for building real-time mission-critical software solutions.
-              </p>
-            </div>
-
-            <div className="record">
-              <div className="record-meta flex items-center justify-between">
-                <span>LEETCODE PROFILE · PROBLEM SOLVING</span>
-                <span className="text-[9px] text-amber border border-amber/30 px-1">ACTIVE ARCHIVE</span>
-              </div>
-              <p>
-                Solved hundreds of algorithmic challenges across Dynamic Programming, Graphs, and Advanced Trees. Profile:{' '}
-                <a
-                  href="https://leetcode.com/u/priyankar_majumdar"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-amber underline hover:text-white"
-                >
-                  leetcode.com/u/priyankar_majumdar ↗
-                </a>
-              </p>
-            </div>
-
-            <div className="record">
-              <div className="record-meta flex items-center justify-between">
-                <span>PIXEL ART &amp; MANGA TOUCH</span>
-                <span className="text-[9px] text-amber border border-amber/30 px-1">LIMIT BREAK</span>
-              </div>
-              <p>
-                Engineered with editorial catalog numbering, Japanese cipher animations, and 16-bit Ki surge renderers inspired by classic Shonen &amp; vinyl micro-archives.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 6. VOL. 05 — THE / TOOLKIT */}
-      <section className="section container" id="toolkit">
-        <Reveal>
-          <SectionHeader
-            number="05"
-            title={<>The <i>/</i> Toolkit</>}
-            japaneseLabel="第05章 · 兵装 [AI/ML & DEV SPECS]"
-            barcodeCode="VOL-05-STACK-77"
-          />
-          <div className="toolkit">
-            {toolGroups.map((group) => (
-              <div className="tool-group" key={group.code}>
-                <div className="tool-group-meta">
-                  <span>
-                    {group.code} // {group.jp}
-                  </span>
-                  <h3>{group.label}</h3>
-                </div>
-                <div className="tool-tags">
-                  {group.tags.map((tag) => (
-                    <span
-                      key={tag.name}
-                      className={tag.featured ? 'featured-skill' : ''}
-                    >
-                      {tag.name}
+              <div className="hero-row hero-row--bottom">
+                <p className="display hero-word hero-word--meet" style={{ '--i': 2 } as CSSProperties}>
+                  <span className="hero-word__txt">meet</span>
+                </p>
+                <div className="hero-right">
+                  <p className="hero-byline">
+                    <span className="sr-only">{BYLINE}</span>
+                    <span aria-hidden="true">
+                      {Array.from(BYLINE).map((c, i) => (
+                        <span className="hero-byline__c" key={i} style={{ '--t': i } as CSSProperties}>
+                          {c}
+                        </span>
+                      ))}
+                      <span className="hero-byline__caret" />
                     </span>
-                  ))}
+                  </p>
+                  <h1 className="display hero-word hero-word--name" style={{ '--i': 3 } as CSSProperties}>
+                    <span className="hero-word__txt">priyankar</span>
+                  </h1>
                 </div>
               </div>
-            ))}
-          </div>
-        </Reveal>
-      </section>
+            </section>
 
-      {/* 7. VOL. 06 — LET'S / TALK */}
-      <section className="section container contact" id="contact">
-        <Reveal>
-          <SectionHeader
-            number="06"
-            title={<>Let&apos;s <i>/</i> Talk</>}
-            japaneseLabel="第06章 · 交信 [TRANSMISSION & CONTACT]"
-            barcodeCode="VOL-06-CONTACT-00"
-          />
-          <p className="contact-intro">
-            Open to ML engineering and full-stack roles. Reach out for collaborations, discussions on RAG systems, or high-performance engineering.
-          </p>
-          <div className="contact-links">
-            <a className="contact-link" href="mailto:priynkar.majumdar1206@gmail.com">
-              Email <small>MAILTO ↗</small>
-            </a>
-            <CopyEmail />
-            <a
-              className="contact-link"
-              href="https://drive.google.com/file/d/1K0F3kKYIcjdr901Ekwt9rZx11q8k2cbO/view"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Resume <small>GOOGLE DRIVE ↗</small>
-            </a>
-            <a
-              className="contact-link"
-              href="https://leetcode.com/u/priyankar_majumdar"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LeetCode <small>LEETCODE.COM ↗</small>
-            </a>
-            <a
-              className="contact-link"
-              href="https://github.com/Sushitrashhhh"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub <small>GITHUB ↗</small>
-            </a>
-            <a
-              className="contact-link"
-              href="https://linkedin.com/in/priyankar-majumdar"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn <small>LINKEDIN ↗</small>
-            </a>
-          </div>
-        </Reveal>
-      </section>
+            {/* PROOF */}
+            <section className="proof" aria-labelledby="proof-title">
+              <p className="micro accent proof-kicker">amd developer hackathon, act ii</p>
+              <h2 className="display proof-figure" id="proof-title">
+                #51
+              </h2>
+              <p className="display proof-line proof-of">of 4,894 teams. top 1%.</p>
+              <p className="proof-line proof-note">
+                a token-efficient llm routing agent, built with my team: 89.5% accuracy inside a strict 5,333-token cap.
+              </p>
+            </section>
 
-      {/* FOOTER */}
-      <footer className="footer">
-        <Marquee footer />
-        <div className="footer-line container flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Barcode value="PM-001-2026-FINAL" height={22} showText={false} className="opacity-50" />
-            <span>PM–001 · Compiled in Delhi-NCR · Est. 2023 · プリヤンカル</span>
-          </div>
-          <span>Open to work · © 2026 · [ 極意 ]</span>
+            {/* SERVICES */}
+            <section className="sfold" id="about" aria-labelledby="sfold-title">
+              <div className="sfold-copy">
+                <h2 className="display sfold-head" id="sfold-title">
+                  i build ml systems that ship.
+                </h2>
+                <p className="sfold-body">
+                  Builds at the intersection of applied ML and full-stack engineering: RAG pipelines, computer-vision
+                  diagnostics, and real-time collaborative web apps. Most recently a Machine Learning Engineer Intern at
+                  Sentix Security (Nov 2025 to May 2026), shipping vector-search infrastructure and LLM inference systems
+                  for threat detection. Ranked top 1% globally at the AMD Developer Hackathon and top 7 nationally at
+                  Smart India Hackathon.
+                </p>
+                <a className="sfold-btn micro" href="#work">
+                  <span aria-hidden="true">[</span>
+                  <Roll text="see the work" />
+                  <span aria-hidden="true">]</span>
+                </a>
+              </div>
+              <ul className="sfold-list">
+                {disciplines.map((words) => (
+                  <li className="sfold-item display" key={words.join(' ')}>
+                    {words.map((w) => (
+                      <span className="sfold-w" key={w}>
+                        {w}
+                      </span>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* WORK PILE */}
+            <section className="wstrip" id="work" aria-labelledby="wstrip-title">
+              <h2 className="display wstrip-head" id="wstrip-title">
+                work i&apos;m proud of<span className="accent">.</span>
+              </h2>
+              <ul className="wstrip-pile">
+                {cases.map((c, i) => (
+                  <li
+                    className="wtile"
+                    key={c.number}
+                    style={{ '--i': i, '--tilt': `${c.tilt}deg`, '--drop': c.drop } as CSSProperties}
+                  >
+                    <a
+                      className={`wtile-frame ${'tone' in c.cover ? `tone-${c.cover.tone}` : 'has-image'}`}
+                      href={`#case-${c.number}`}
+                      aria-label={`${c.title}: read the case file`}
+                    >
+                      <span className="wtile-kind micro">{c.number}</span>
+                      <Cover cover={c.cover} title={c.title} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* CASE FILES */}
+            <section className="cases" aria-labelledby="cases-title">
+              <h2 className="micro accent" id="cases-title">
+                the case files
+              </h2>
+              <ol className="case-list">
+                {cases.map((c) => (
+                  <li className="case" id={`case-${c.number}`} key={c.number} data-reveal>
+                    <p className="micro case-idx accent">{c.number}</p>
+                    <div className="case-head">
+                      <h3 className="display case-title">{c.title}</h3>
+                      <p className="micro case-kind">{c.kind}</p>
+                    </div>
+                    <div className="case-body">
+                      <p>{c.outcome}</p>
+                      <p className="micro case-stack">{c.stack.join(' / ')}</p>
+                      <p className="case-links micro">
+                        <a href={c.github} target="_blank" rel="noreferrer">
+                          <span aria-hidden="true">[</span>
+                          <Roll text="source" />
+                          <span aria-hidden="true">]</span>
+                        </a>
+                        {c.live && (
+                          <a href={c.live} target="_blank" rel="noreferrer">
+                            <span aria-hidden="true">[</span>
+                            <Roll text={c.liveLabel ?? 'live'} />
+                            <span aria-hidden="true">]</span>
+                          </a>
+                        )}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* FAQ */}
+            <section className="faq" id="faqs" aria-labelledby="faq-title">
+              <h2 className="display faq-head-title" id="faq-title" data-reveal>
+                before you ask<span className="accent">...</span>
+              </h2>
+              <ol className="faq-grid">
+                {faqs.map((f, i) => (
+                  <li className="faq-card" key={f.q.join(' ')} data-reveal style={{ '--i': i } as CSSProperties}>
+                    <p className="micro accent">{String(i + 1).padStart(2, '0')}</p>
+                    <h3 className="display faq-q">
+                      {f.q.map((line) => (
+                        <span className="faq-q-line" key={line}>
+                          {line}
+                        </span>
+                      ))}
+                    </h3>
+                    <p className="faq-a">{f.a}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* HIRE */}
+            <section className="hli" id="hire" aria-labelledby="hli-title">
+              <a className="hli-stage" href={`mailto:${EMAIL}`}>
+                <span className="sr-only" id="hli-title">
+                  Let&apos;s build something real: email Priyankar
+                </span>
+                <span className="display hli-line hli-line--1" aria-hidden="true">
+                  let&apos;s build
+                </span>
+                <span className="display hli-line hli-line--2 accent" aria-hidden="true">
+                  something
+                </span>
+                <span className="display hli-line hli-line--3" aria-hidden="true">
+                  real<span className="accent">.</span>
+                </span>
+                <span className="micro hli-mail" aria-hidden="true">
+                  {EMAIL}
+                </span>
+              </a>
+            </section>
+          </main>
+
+          <footer className="site-footer">
+            <a className="f-top micro" href="#top">
+              <span aria-hidden="true">[</span>
+              <Roll text="back to top" />
+              <span aria-hidden="true">]</span>
+            </a>
+            <div className="f-grid">
+              <div className="f-id">
+                <p className="f-logo">priyankar</p>
+                <p className="f-convo">open to ml engineering and full-stack roles. say hello.</p>
+              </div>
+              <ul className="f-social">
+                {socials.map(([label, href]) => (
+                  <li key={label}>
+                    <a
+                      className="label"
+                      href={href}
+                      target={href.startsWith('http') ? '_blank' : undefined}
+                      rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                    >
+                      <Roll text={label} />
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <CopyEmail />
+                </li>
+              </ul>
+            </div>
+            <p className="f-legal micro">© 2026 priyankar majumdar, delhi-ncr</p>
+          </footer>
         </div>
-      </footer>
-    </main>
+      </div>
+      <Motion />
+    </>
   );
 }

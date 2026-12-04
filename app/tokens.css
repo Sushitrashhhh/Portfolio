@@ -1,0 +1,51 @@
+:root {
+  /* palette: cream paper, warm ink, one accent pink (sampled from the shirt in /brand/priyankar.png); cobalt and cherub only on doodles and work tiles */
+  --spring: #f3f3e9;
+  --ink: #1c1b1a;
+  --accent: #c7457b;
+  --cherub: #f4ced3;
+  --cobalt: #2b52d9;
+  --octo-ink: #14286e;
+  --octo-sucker: #9fb4ff;
+  --cat-fur: #a86a3d;
+  --cat-ink: #3a2314;
+  --cat-belly: #e0b088;
+  --blush: #f08a96;
+  --grey: #6b6862;
+  --grey-soft: #a09c92;
+  --line: rgba(28, 27, 26, 0.14);
+
+  /* hallmark base.css names, mapped onto the palette */
+  --color-paper: var(--spring);
+  --color-ink: var(--ink);
+  --color-muted: var(--grey);
+  --color-accent: var(--accent);
+  --color-focus: var(--cobalt);
+
+  --font-display: var(--nf-display), "Anton", "Arial Narrow", sans-serif;
+  --font-mono: var(--nf-mono), "Courier Prime", ui-monospace, monospace;
+  --font-body: var(--nf-body), "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  /* type scale */
+  --h0: clamp(88px, calc(33.4px + 14vw), 235px);
+  --h1: clamp(72px, calc(28.17px + 11.24vw), 190px);
+  --h3: clamp(52px, calc(32.31px + 5.05vw), 105px);
+  --h6: clamp(26px, calc(16px + 2.5vw), 60px);
+  --h7: clamp(34px, calc(20px + 3.4vw), 80px);
+  --h8: clamp(21px, calc(15.43px + 1.43vw), 36px);
+  --p1: clamp(16px, calc(14.5px + 0.35vw), 19px);
+  --micro: clamp(12px, calc(10.5px + 0.38vw), 15px);
+  --lh-monument: 0.86;
+
+  /* space */
+  --s2: 4px; --s3: 8px; --s4: 12px; --s5: 16px; --s6: 24px; --s7: 32px; --s8: 40px; --s9: 64px; --s10: 96px;
+  --pad-x: clamp(20px, 2.8vw, 40px);
+  --nav-h: 72px;
+
+  /* motion */
+  --ease-site: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --roll-travel: 1.2em;
+  --roll-stagger: 16ms;
+  --roll-dur: 0.45s;
+}
