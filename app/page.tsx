@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { CopyEmail } from '@/components/CopyEmail';
+import { InkMark } from '@/components/InkMark';
 import { Motion } from '@/components/Motion';
 import { NameSlot } from '@/components/NameSlot';
 import { Nav } from '@/components/Nav';
@@ -368,7 +369,9 @@ export default function Home() {
             </a>
             <div className="f-grid">
               <div className="f-id">
-                <p className="f-logo">priyankar</p>
+                <p className="f-logo">
+                  <InkMark text="fuck normal" />
+                </p>
                 <p className="f-convo">Open to ML engineering and full-stack roles. Say hello.</p>
               </div>
               <ul className="f-social">

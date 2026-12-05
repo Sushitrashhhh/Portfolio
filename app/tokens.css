@@ -1,7 +1,11 @@
 :root {
   /* palette: cream paper, warm ink, one accent pink (sampled from the shirt in /brand/priyankar.png); cobalt and cherub only on doodles and work tiles */
-  --spring: #f3f3e9;
-  --ink: #1c1b1a;
+  /* fixed colours: stay the same in every theme (text on the pink menu, tile tones, the cat's eyes) */
+  --cream: #f3f3e9;
+  --night: #1c1b1a;
+  /* theme colours: page background and page text */
+  --spring: var(--cream);
+  --ink: var(--night);
   --accent: #c7457b;
   --cherub: #f4ced3;
   --cobalt: #2b52d9;
@@ -25,6 +29,7 @@
   --font-display: var(--nf-display), "Anton", "Arial Narrow", sans-serif;
   --font-mono: var(--nf-mono), "Courier Prime", ui-monospace, monospace;
   --font-body: var(--nf-body), "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-ink: var(--nf-ink), 'Caveat Brush', 'Comic Sans MS', cursive;
 
   /* type scale */
   --h0: clamp(88px, calc(33.4px + 14vw), 235px);
@@ -49,3 +54,13 @@
   --roll-stagger: 16ms;
   --roll-dur: 0.45s;
 }
+/* dark mode: remove the theme-dark class on <html> in app/layout.tsx to go back to cream */
+:root.theme-dark {
+  color-scheme: dark;
+  --spring: #121110;
+  --ink: var(--cream);
+  --grey: #a7a399;
+  --grey-soft: #5d5a54;
+  --line: rgba(243, 243, 233, 0.16);
+}
+
