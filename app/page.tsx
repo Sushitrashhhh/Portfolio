@@ -7,7 +7,7 @@ import { Nav } from '@/components/Nav';
 import { Roll } from '@/components/Roll';
 import { PortraitTile } from '@/components/PortraitTile';
 
-const RESUME_URL = 'https://drive.google.com/file/d/1K0F3kKYIcjdr901Ekwt9rZx11q8k2cbO/view';
+const RESUME_URL = 'https://drive.google.com/file/d/1cHR0VBa89xqoUbnsBkWa3HLdmQr659AV/view';
 const LEETCODE_URL = 'https://leetcode.com/u/priyankar_majumdar';
 const EMAIL = 'priyankar.majumdar1206@gmail.com';
 

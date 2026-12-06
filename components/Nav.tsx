@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Portrait } from './PortraitTile';
 import { Roll } from './Roll';
 
-const RESUME_URL = 'https://drive.google.com/file/d/1K0F3kKYIcjdr901Ekwt9rZx11q8k2cbO/view';
+const RESUME_URL = 'https://drive.google.com/file/d/1cHR0VBa89xqoUbnsBkWa3HLdmQr659AV/view';
 
 const links: [string, string][] = [
   ['home', '#top'],
